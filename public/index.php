@@ -1,6 +1,10 @@
 <?php 
 declare(strict_types=1);
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 //Carrega o autoload PSR-4 gerado pelo composer
 $autoloadPath = __DIR__ . '/../vendor/autoload.php';
 if(!file_exists($autoloadPath)){

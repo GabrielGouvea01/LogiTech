@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\models\Tecnico;
+use App\Models\Tecnico;
 
 // 03 - MVC - S2_R1_AT1
 class TecnicoController{

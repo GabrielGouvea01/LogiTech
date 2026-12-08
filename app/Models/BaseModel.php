@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\models\Chamado;
 use Config\Database;
 use PDO;
-use PDOException;
 
 abstract class BaseModel{
     protected PDO $pdo;
@@ -22,7 +20,7 @@ abstract class BaseModel{
     public function buscarPorId(int|string $id): ?array{
         $sql = "SELECT * FROM {$this->tabela} WHERE id = :id";
         $stmt = $this->pdo->prepare($sql);
-        $stmt->bindParam(':id',$id,PDO::PARAM_STR);
+        $stmt->bindValue(':id', $id, is_int($id) ? PDO::PARAM_INT : PDO::PARAM_STR);
         $stmt->execute();
         $resultado = $stmt->fetch();
         return $resultado ?: null;

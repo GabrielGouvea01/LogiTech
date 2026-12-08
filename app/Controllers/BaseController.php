@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace App\controller;
+namespace App\Controllers;
 
 abstract class BaseController {
     protected function render(string $view, array $dados = []): void {
